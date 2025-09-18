@@ -12,7 +12,7 @@ chai.should();
 var defaultOptions = {
   types,
   maxLineWidth: 100,
-  maxHeaderWidth: 100
+  maxHeaderWidth: 100,
 };
 
 var type = 'func';
@@ -25,9 +25,7 @@ var longBody =
 var longBodySplit =
   longBody.slice(0, defaultOptions.maxLineWidth).trim() +
   '\n' +
-  longBody
-    .slice(defaultOptions.maxLineWidth, 2 * defaultOptions.maxLineWidth)
-    .trim() +
+  longBody.slice(defaultOptions.maxLineWidth, 2 * defaultOptions.maxLineWidth).trim() +
   '\n' +
   longBody.slice(defaultOptions.maxLineWidth * 2, longBody.length).trim();
 var body = 'A quick brown fox jumps over the dog';
@@ -41,50 +39,48 @@ var breaking = 'asdhdfkjhbakjdhjkashd adhfajkhs asdhkjdsh ahshd';
 var longIssuesSplit =
   longIssues.slice(0, defaultOptions.maxLineWidth).trim() +
   '\n' +
-  longIssues
-    .slice(defaultOptions.maxLineWidth, defaultOptions.maxLineWidth * 2)
-    .trim() +
+  longIssues.slice(defaultOptions.maxLineWidth, defaultOptions.maxLineWidth * 2).trim() +
   '\n' +
   longIssues.slice(defaultOptions.maxLineWidth * 2, longIssues.length).trim();
 
-describe('commit message', function() {
-  it('only header w/ out scope', function() {
+describe('commit message', function () {
+  it('only header w/ out scope', function () {
     expect(
       commitMessage({
         type,
-        subject
+        subject,
       })
     ).to.equal(`${type}: ${subject}`);
   });
-  it('only header w/ scope', function() {
+  it('only header w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
-        subject
+        subject,
       })
     ).to.equal(`${type}(${scope}): ${subject}`);
   });
-  it('header and body w/ out scope', function() {
+  it('header and body w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
-        body
+        body,
       })
     ).to.equal(`${type}: ${subject}\n\n${body}`);
   });
-  it('header and body w/ scope', function() {
+  it('header and body w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
-        body
+        body,
       })
     ).to.equal(`${type}(${scope}): ${subject}\n\n${body}`);
   });
-  it('header and body w/ uppercase scope', function() {
+  it('header and body w/ uppercase scope', function () {
     var upperCaseScope = scope.toLocaleUpperCase();
     expect(
       commitMessage(
@@ -92,16 +88,16 @@ describe('commit message', function() {
           type,
           scope: upperCaseScope,
           subject,
-          body
+          body,
         },
         {
           ...defaultOptions,
-          disableScopeLowerCase: true
+          disableScopeLowerCase: true,
         }
       )
     ).to.equal(`${type}(${upperCaseScope}): ${subject}\n\n${body}`);
   });
-  it('header and body w/ uppercase subject', function() {
+  it('header and body w/ uppercase subject', function () {
     var upperCaseSubject = subject.toLocaleUpperCase();
     expect(
       commitMessage(
@@ -109,125 +105,119 @@ describe('commit message', function() {
           type,
           scope,
           subject: upperCaseSubject,
-          body
+          body,
         },
         {
           ...defaultOptions,
-          disableSubjectLowerCase: true
+          disableSubjectLowerCase: true,
         }
       )
     ).to.equal(`${type}(${scope}): ${upperCaseSubject}\n\n${body}`);
   });
-  it('header, body and issues w/ out scope', function() {
+  it('header, body and issues w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
         body,
-        issues
+        issues,
       })
     ).to.equal(`${type}: ${subject}\n\n${body}\n\n${issues}`);
   });
-  it('header, body and issues w/ scope', function() {
+  it('header, body and issues w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
         body,
-        issues
+        issues,
       })
     ).to.equal(`${type}(${scope}): ${subject}\n\n${body}\n\n${issues}`);
   });
-  it('header, body and long issues w/ out scope', function() {
+  it('header, body and long issues w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
         body,
-        issues: longIssues
+        issues: longIssues,
       })
     ).to.equal(`${type}: ${subject}\n\n${body}\n\n${longIssuesSplit}`);
   });
-  it('header, body and long issues w/ scope', function() {
+  it('header, body and long issues w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
         body,
-        issues: longIssues
+        issues: longIssues,
       })
-    ).to.equal(
-      `${type}(${scope}): ${subject}\n\n${body}\n\n${longIssuesSplit}`
-    );
+    ).to.equal(`${type}(${scope}): ${subject}\n\n${body}\n\n${longIssuesSplit}`);
   });
-  it('header and long body w/ out scope', function() {
+  it('header and long body w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
-        body: longBody
+        body: longBody,
       })
     ).to.equal(`${type}: ${subject}\n\n${longBodySplit}`);
   });
-  it('header and long body w/ scope', function() {
+  it('header and long body w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
-        body: longBody
+        body: longBody,
       })
     ).to.equal(`${type}(${scope}): ${subject}\n\n${longBodySplit}`);
   });
-  it('header, long body and issues w/ out scope', function() {
+  it('header, long body and issues w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
         body: longBody,
-        issues
+        issues,
       })
     ).to.equal(`${type}: ${subject}\n\n${longBodySplit}\n\n${issues}`);
   });
-  it('header, long body and issues w/ scope', function() {
+  it('header, long body and issues w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
         body: longBody,
-        issues
+        issues,
       })
-    ).to.equal(
-      `${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${issues}`
-    );
+    ).to.equal(`${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${issues}`);
   });
-  it('header, long body and long issues w/ out scope', function() {
+  it('header, long body and long issues w/ out scope', function () {
     expect(
       commitMessage({
         type,
         subject,
         body: longBody,
-        issues: longIssues
+        issues: longIssues,
       })
     ).to.equal(`${type}: ${subject}\n\n${longBodySplit}\n\n${longIssuesSplit}`);
   });
-  it('header, long body and long issues w/ scope', function() {
+  it('header, long body and long issues w/ scope', function () {
     expect(
       commitMessage({
         type,
         scope,
         subject,
         body: longBody,
-        issues: longIssues
+        issues: longIssues,
       })
-    ).to.equal(
-      `${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${longIssuesSplit}`
-    );
+    ).to.equal(`${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${longIssuesSplit}`);
   });
-  it('header, long body, breaking change, and long issues w/ scope', function() {
+  it('header, long body, breaking change, and long issues w/ scope', function () {
     expect(
       commitMessage({
         type,
@@ -235,13 +225,13 @@ describe('commit message', function() {
         subject,
         body: longBody,
         breaking,
-        issues: longIssues
+        issues: longIssues,
       })
     ).to.equal(
       `${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${breakingChange}${breaking}\n\n${longIssuesSplit}`
     );
   });
-  it('header, long body, breaking change (with prefix entered), and long issues w/ scope', function() {
+  it('header, long body, breaking change (with prefix entered), and long issues w/ scope', function () {
     expect(
       commitMessage({
         type,
@@ -249,7 +239,7 @@ describe('commit message', function() {
         subject,
         body: longBody,
         breaking: `${breakingChange}${breaking}`,
-        issues: longIssues
+        issues: longIssues,
       })
     ).to.equal(
       `${type}(${scope}): ${subject}\n\n${longBodySplit}\n\n${breakingChange}${breaking}\n\n${longIssuesSplit}`
@@ -257,170 +247,158 @@ describe('commit message', function() {
   });
 });
 
-describe('validation', function() {
-  it('subject exceeds max length', function() {
+describe('validation', function () {
+  it('subject exceeds max length', function () {
     expect(() =>
       commitMessage({
         type,
         scope,
-        subject: longBody
+        subject: longBody,
       })
     ).to.throw(
       'length must be less than or equal to ' +
         `${defaultOptions.maxLineWidth - type.length - scope.length - 4}`
     );
   });
-  it('empty subject', function() {
+  it('empty subject', function () {
     expect(() =>
       commitMessage({
         type,
         scope,
-        subject: ''
+        subject: '',
       })
     ).to.throw('subject is required');
   });
 });
 
-describe('defaults', function() {
-  it('defaultType default', function() {
+describe('defaults', function () {
+  it('defaultType default', function () {
     expect(questionDefault('type')).to.be.undefined;
   });
-  it('defaultType options', function() {
-    expect(
-      questionDefault('type', customOptions({ defaultType: type }))
-    ).to.equal(type);
+  it('defaultType options', function () {
+    expect(questionDefault('type', customOptions({ defaultType: type }))).to.equal(type);
   });
-  it('defaultScope default', function() {
+  it('defaultScope default', function () {
     expect(questionDefault('scope')).to.be.undefined;
   });
   it('defaultScope options', () =>
-    expect(
-      questionDefault('scope', customOptions({ defaultScope: scope }))
-    ).to.equal(scope));
+    expect(questionDefault('scope', customOptions({ defaultScope: scope }))).to.equal(
+      scope
+    ));
 
-  it('defaultSubject default', () =>
-    expect(questionDefault('subject')).to.be.undefined);
-  it('defaultSubject options', function() {
+  it('defaultSubject default', () => expect(questionDefault('subject')).to.be.undefined);
+  it('defaultSubject options', function () {
     expect(
       questionDefault(
         'subject',
         customOptions({
-          defaultSubject: subject
+          defaultSubject: subject,
         })
       )
     ).to.equal(subject);
   });
-  it('defaultBody default', function() {
+  it('defaultBody default', function () {
     expect(questionDefault('body')).to.be.undefined;
   });
-  it('defaultBody options', function() {
-    expect(
-      questionDefault('body', customOptions({ defaultBody: body }))
-    ).to.equal(body);
+  it('defaultBody options', function () {
+    expect(questionDefault('body', customOptions({ defaultBody: body }))).to.equal(body);
   });
-  it('defaultIssues default', function() {
+  it('defaultIssues default', function () {
     expect(questionDefault('issues')).to.be.undefined;
   });
-  it('defaultIssues options', function() {
+  it('defaultIssues options', function () {
     expect(
       questionDefault(
         'issues',
         customOptions({
-          defaultIssues: issues
+          defaultIssues: issues,
         })
       )
     ).to.equal(issues);
   });
-  it('disableScopeLowerCase default', function() {
+  it('disableScopeLowerCase default', function () {
     expect(questionDefault('disableScopeLowerCase')).to.be.undefined;
   });
-  it('disableSubjectLowerCase default', function() {
+  it('disableSubjectLowerCase default', function () {
     expect(questionDefault('disableSubjectLowerCase')).to.be.undefined;
   });
 });
 
-describe('prompts', function() {
-  it('commit subject prompt for commit w/ out scope', function() {
+describe('prompts', function () {
+  it('commit subject prompt for commit w/ out scope', function () {
     expect(questionPrompt('subject', { type })).to.contain(
       `(max ${defaultOptions.maxHeaderWidth - type.length - 2} chars)`
     );
   });
-  it('commit subject prompt for commit w/ scope', function() {
+  it('commit subject prompt for commit w/ scope', function () {
     expect(questionPrompt('subject', { type, scope })).to.contain(
-      `(max ${defaultOptions.maxHeaderWidth -
-        type.length -
-        scope.length -
-        4} chars)`
+      `(max ${defaultOptions.maxHeaderWidth - type.length - scope.length - 4} chars)`
     );
   });
 });
 
-describe('transformation', function() {
+describe('transformation', function () {
   it('subject w/ character count', () =>
     expect(
       questionTransformation('subject', {
         type,
-        subject
+        subject,
       })
     ).to.equal(green(`(${subject.length}) ${subject}`)));
   it('long subject w/ character count', () =>
     expect(
       questionTransformation('subject', {
         type,
-        subject: longBody
+        subject: longBody,
       })
     ).to.equal(red(`(${longBody.length}) ${longBody}`)));
 });
 
-describe('filter', function() {
+describe('filter', function () {
   it('lowercase scope', () =>
     expect(questionFilter('scope', 'HelloMatt')).to.equal('hellomatt'));
   it('lowerfirst subject trimmed and trailing dots striped', () =>
-    expect(questionFilter('subject', '  A subject...  ')).to.equal(
-      'a subject'
-    ));
+    expect(questionFilter('subject', '  A subject...  ')).to.equal('a subject'));
 });
 
-describe('when', function() {
-  it('breaking by default', () =>
-    expect(questionWhen('breaking', {})).to.be.undefined);
+describe('when', function () {
+  it('breaking by default', () => expect(questionWhen('breaking', {})).to.be.undefined);
   it('breaking when isBreaking', () =>
     expect(
       questionWhen('breaking', {
-        isBreaking: true
+        isBreaking: true,
       })
     ).to.be.true);
-  it('issues by default', () =>
-    expect(questionWhen('issues', {})).to.be.undefined);
+  it('issues by default', () => expect(questionWhen('issues', {})).to.be.undefined);
   it('issues when isIssueAffected', () =>
     expect(
       questionWhen('issues', {
-        isIssueAffected: true
+        isIssueAffected: true,
       })
     ).to.be.true);
 });
 
-describe('commitlint config header-max-length', function() {
+describe('commitlint config header-max-length', function () {
   //commitlint config parser only supports Node 6.0.0 and higher
   if (semver.gte(process.version, '6.0.0')) {
     function mockOptions(headerMaxLength) {
       var options = undefined;
-      mock('./engine', function(opts) {
+      mock('./engine', function (opts) {
         options = opts;
       });
       if (headerMaxLength) {
-        mock('cosmiconfig', function() {
+        mock('cosmiconfig', function () {
           return {
-            load: function(cwd) {
+            load: function (cwd) {
               return {
                 filepath: cwd + '/.commitlintrc.js',
                 config: {
                   rules: {
-                    'header-max-length': [2, 'always', headerMaxLength]
-                  }
-                }
+                    'header-max-length': [2, 'always', headerMaxLength],
+                  },
+                },
               };
-            }
+            },
           };
         });
       }
@@ -429,7 +407,7 @@ describe('commitlint config header-max-length', function() {
       try {
         return mock
           .reRequire('@commitlint/load')()
-          .then(function() {
+          .then(function () {
             return options;
           });
       } catch (err) {
@@ -437,44 +415,44 @@ describe('commitlint config header-max-length', function() {
       }
     }
 
-    afterEach(function() {
+    afterEach(function () {
       delete require.cache[require.resolve('./index')];
       delete require.cache[require.resolve('@commitlint/load')];
       delete process.env.CZ_MAX_HEADER_WIDTH;
       mock.stopAll();
     });
 
-    it('with no environment or commitizen config override', function() {
-      return mockOptions(72).then(function(options) {
+    it('with no environment or commitizen config override', function () {
+      return mockOptions(72).then(function (options) {
         expect(options).to.have.property('maxHeaderWidth', 72);
       });
     });
 
-    it('with environment variable override', function() {
+    it('with environment variable override', function () {
       process.env.CZ_MAX_HEADER_WIDTH = '105';
-      return mockOptions(72).then(function(options) {
+      return mockOptions(72).then(function (options) {
         expect(options).to.have.property('maxHeaderWidth', 105);
       });
     });
 
-    it('with commitizen config override', function() {
+    it('with commitizen config override', function () {
       mock('commitizen', {
         configLoader: {
-          load: function() {
+          load: function () {
             return {
-              maxHeaderWidth: 103
+              maxHeaderWidth: 103,
             };
-          }
-        }
+          },
+        },
       });
-      return mockOptions(72).then(function(options) {
+      return mockOptions(72).then(function (options) {
         expect(options).to.have.property('maxHeaderWidth', 103);
       });
     });
   } else {
     //Node 4 doesn't support commitlint so the config value should remain the same
-    it('default value for Node 4', function() {
-      return mockOptions(72).then(function(options) {
+    it('default value for Node 4', function () {
+      return mockOptions(72).then(function (options) {
         expect(options).to.have.property('maxHeaderWidth', 100);
       });
     });
@@ -485,16 +463,16 @@ function commitMessage(answers, options) {
   var result = null;
   engine(options).prompter(
     {
-      prompt: function(questions) {
+      prompt: function (questions) {
         return {
-          then: function(finalizer) {
+          then: function (finalizer) {
             processQuestions(questions, answers, options);
             finalizer(answers);
-          }
+          },
         };
-      }
+      },
     },
-    function(message) {
+    function (message) {
       result = message;
     }
   );
@@ -511,8 +489,7 @@ function processQuestions(questions, answers, options) {
         : question.validate(answer, answers);
     if (validation !== true) {
       throw new Error(
-        validation ||
-          `Answer '${answer}' to question '${question.name}' was invalid`
+        validation || `Answer '${answer}' to question '${question.name}' was invalid`
       );
     }
     if (question.filter && answer) {
@@ -525,12 +502,12 @@ function getQuestions(options) {
   options = options || defaultOptions;
   var result = null;
   engine(options).prompter({
-    prompt: function(questions) {
+    prompt: function (questions) {
       result = questions;
       return {
-        then: function() {}
+        then: function () {},
       };
-    }
+    },
   });
   return result;
 }
@@ -557,18 +534,14 @@ function questionPrompt(name, answers, options) {
 function questionTransformation(name, answers, options) {
   options = options || defaultOptions;
   var question = getQuestion(name, options);
-  return (
-    question.transformer &&
-    question.transformer(answers[name], answers, options)
-  );
+  return question.transformer && question.transformer(answers[name], answers, options);
 }
 
 function questionFilter(name, answer, options) {
   options = options || defaultOptions;
   var question = getQuestion(name, options);
   return (
-    question.filter &&
-    question.filter(typeof answer === 'string' ? answer : answer[name])
+    question.filter && question.filter(typeof answer === 'string' ? answer : answer[name])
   );
 }
 
@@ -585,7 +558,7 @@ function questionWhen(name, answers, options) {
 }
 
 function customOptions(options) {
-  Object.keys(defaultOptions).forEach(key => {
+  Object.keys(defaultOptions).forEach((key) => {
     if (options[key] === undefined) {
       options[key] = defaultOptions[key];
     }

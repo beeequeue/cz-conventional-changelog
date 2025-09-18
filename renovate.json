@@ -1,5 +1,3 @@
 {
-  "extends": [
-    "github>commitizen/commitizen-renovate-config"
-  ]
+  "extends": ["github>commitizen/commitizen-renovate-config"]
 }
