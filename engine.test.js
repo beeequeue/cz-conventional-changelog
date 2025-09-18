@@ -1,5 +1,5 @@
 var chai = require('chai');
-var chalk = require('chalk');
+var { green, red } = require('picocolors');
 var engine = require('./engine');
 var mock = require('mock-require');
 var semver = require('semver');
@@ -362,14 +362,14 @@ describe('transformation', function() {
         type,
         subject
       })
-    ).to.equal(chalk.green(`(${subject.length}) ${subject}`)));
+    ).to.equal(green(`(${subject.length}) ${subject}`)));
   it('long subject w/ character count', () =>
     expect(
       questionTransformation('subject', {
         type,
         subject: longBody
       })
-    ).to.equal(chalk.red(`(${longBody.length}) ${longBody}`)));
+    ).to.equal(red(`(${longBody.length}) ${longBody}`)));
 });
 
 describe('filter', function() {

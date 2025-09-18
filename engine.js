@@ -1,7 +1,7 @@
 'format cjs';
 
+var { green, red } = require('picocolors');
 var wrap = require('word-wrap');
-var chalk = require('chalk');
 
 var filter = function(array) {
   return array.filter(function(x) {
@@ -123,8 +123,8 @@ module.exports = function(options) {
             var filteredSubject = filterSubject(subject, options.disableSubjectLowerCase);
             var color =
               filteredSubject.length <= maxSummaryLength(options, answers)
-                ? chalk.green
-                : chalk.red;
+                ? green
+                : red;
             return color('(' + filteredSubject.length + ') ' + subject);
           },
           filter: function(subject) {
